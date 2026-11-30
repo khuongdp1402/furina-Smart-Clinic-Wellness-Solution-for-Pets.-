@@ -62,7 +62,7 @@ var jwtOptions = builder.Configuration.GetSection(JwtOptions.SectionName).Get<Jw
     ?? throw new InvalidOperationException("Missing Jwt configuration section.");
 if (string.IsNullOrWhiteSpace(jwtOptions.Secret))
 {
-    throw new InvalidOperationException("Jwt:Secret must be configured (see appsettings.Development.json).");
+    throw new InvalidOperationException("Jwt:Secret must be configured: set the Jwt__Secret environment variable (FURINA_JWT_SECRET in .env for docker compose).");
 }
 
 builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)

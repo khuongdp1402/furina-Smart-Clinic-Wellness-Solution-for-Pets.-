@@ -10,3 +10,5 @@ dist/
 *.tsbuildinfo
 test-results/
 .next/
+# Local secrets for docker compose (see .env.example)
+.env

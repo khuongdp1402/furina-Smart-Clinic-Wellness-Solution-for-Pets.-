@@ -66,6 +66,8 @@ services:
       ASPNETCORE_ENVIRONMENT: Development
       ASPNETCORE_URLS: "http://+:8080"
       ConnectionStrings__Furina: "Host=postgres;Port=5432;Database=furina;Username=furina_app;Password=furina_app_dev_pw"
+      # Signing key comes from .env (never committed): FURINA_JWT_SECRET=<openssl rand -base64 48>
+      Jwt__Secret: "${FURINA_JWT_SECRET:?set FURINA_JWT_SECRET in .env}"
     # `dotnet watch` picks up file changes on the bind-mounted ./src and
     # rebuilds/restarts in place — TASK-13 AC-3, no image rebuild needed.
     command: dotnet watch --project src/Furina.Api run --no-launch-profile
